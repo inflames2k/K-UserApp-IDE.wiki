@@ -65,8 +65,9 @@ Fehlt `main.js`, meldet der Emulator: „Im Projektordner fehlt die Datei main.j
 ## Überblick über die Oberfläche
 
 - **Titelleiste mit Menüs**: Datei, Bearbeiten, Ansicht, Ausführen, Git, Hilfe. Mit Alt oder F10 öffnest du die Menüleiste per Tastatur.
+- **Update-Button** (Titelleiste, rechts): erscheint nur, wenn eine neuere Version veröffentlicht ist. Ein Klick öffnet einen Dialog mit den Neuerungen. **Herunterladen** öffnet die Release-Seite (<https://github.com/inflames2k/K-UserApp-IDE/releases>) im Browser, **Diese Version überspringen** blendet den Hinweis für diese Version aus, **Später** schließt den Dialog. Die IDE installiert nichts selbst. Die Prüfung schaltest du unter **Einstellungen → Updates** ab.
 - **Aktivitätsleiste** (links): wechselt zwischen den Ansichten, z. B. Explorer, Quellcodeverwaltung und Emulator. Weitere Ansichten findest du im Menü **Ansicht**: Suche, Testnutzer, Daten, Ereignisse, App-Info, Protokoll, Terminal, API-Referenz, Remote-Server.
-- **Editor**: hier bearbeitest du deine Dateien. Strg+Tab wechselt zwischen Tabs.
+- **Editor**: hier bearbeitest du deine Dateien. Strg+Tab wechselt zwischen Tabs. Du kannst ihn in zwei Gruppen nebeneinander teilen, z. B. um zwei Dateien zu vergleichen: **Strg+\\** (auf deutscher Tastatur **Strg+Alt+T**), **Ansicht → Editor nach rechts teilen** oder Rechtsklick auf einen Tab → **Nach rechts teilen** legt den aktiven Tab in die rechte Gruppe (es braucht mindestens zwei Tabs in der linken Gruppe; jede Datei hat nur einen Tab). Du kannst einen Tab auch mit der Maus auf die rechte Hälfte ziehen. **Strg+Alt+→** bzw. **Strg+Alt+←** schiebt den aktiven Tab in die andere Gruppe. Beim erneuten Öffnen eines Projekts stellt die IDE die zuletzt offenen Dateien samt Gruppe und aktivem Tab wieder her. Ungespeicherte Änderungen werden dabei nicht gemerkt, und Dateien, die es nicht mehr gibt, fehlen einfach. Abschalten kannst du das unter **Einstellungen → Offene Tabs beim Öffnen eines Projekts wiederherstellen**.
 - **Unteres Panel**: Reiter wie Protokoll, Probleme, Testnutzer und Terminal (Strg+J blendet es ein und aus). Probleme zeigt dir die Prüfung deiner Server-Skripte; ohne Funde steht dort „Keine Probleme gefunden.“ Mit Strg+. bietest du Schnellkorrekturen an.
 - **KI-Assistent**: ein- und ausblenden mit Strg+Alt+I (siehe [Kapitel 3](KI-Assistent)).
 - **Statusleiste**: Git-Branch, „Emulator: gestoppt“ bzw. Laufzeit des Emulators, Problem-Zähler und der KI-Schalter.
@@ -82,5 +83,32 @@ Die **Sprachebene** der Server-Skripte (Neu, Alt/ES5 oder Eigene Regeln) bestimm
 Die **Einstellungen** öffnest du über **Datei → Einstellungen öffnen** (Strg+Komma).
 
 ![Hilfe-Dialog der IDE](images/hilfe.png)
+
+## Dateiverlauf: einen früheren Stand zurückholen
+
+Die IDE sichert automatisch frühere Stände deiner Dateien. So kommst du zurück, wenn du eine Datei „zerschossen“ oder gelöscht hast, auch ohne Git.
+
+**Was gesichert wird:** Vor jedem Speichern, Umbenennen, Verschieben und Löschen merkt sich die IDE den bisherigen Inhalt der Textdatei. Dazu kommen der Stand vor „Änderungen verwerfen“ (Git), vor einem Zurücknehmen und vor einer Änderung durch die KI sowie Änderungen, die ein anderes Programm an einer Datei macht. Zu jedem Stand siehst du den Zeitpunkt, die Herkunft (von dir gespeichert, KI-Assistent mit Antwortnummer, Git-Verwerfen, vom Server zurückgerollt, Vorlage oder außerhalb der IDE geändert) und die Größe.
+
+**Stand ansehen und wiederherstellen:**
+
+1. Öffne den **Dateiverlauf** per Rechtsklick auf die Datei im Explorer oder auf ihren Editor-Tab, über **Datei → Dateiverlauf anzeigen** oder die Befehlspalette („Dateiverlauf anzeigen“).
+2. Links wählst du einen Stand. Rechts siehst du den Unterschied zum aktuellen Inhalt (links der Stand, rechts jetzt).
+3. **Wiederherstellen** fragt nach und schreibt den Stand zurück. Der Inhalt davor wird vorher selbst als Stand gesichert, du kannst das Wiederherstellen also wieder rückgängig machen. Hat die Datei im Editor ungespeicherte Änderungen, warnt dich die IDE: Sie gehen beim Wiederherstellen verloren.
+
+**Gelöschte Dateien wiederfinden:** Im Explorer-Kontextmenü, unter **Datei** oder in der Befehlspalette („Gelöschte Dateien wiederfinden“) listet die IDE Dateien auf, die es nicht mehr gibt, aber noch einen Stand haben. **Wiederherstellen** legt sie mit dem letzten Stand neu an, **Verlauf der Datei** zeigt ältere Stände.
+
+**Abgrenzung zu Git:** Der Dateiverlauf ist ein lokales Sicherheitsnetz. Er ersetzt keine Quellcodeverwaltung: Er hat keine Commits, keine Zweige und keinen Server. Er ist nicht Teil deines Projekts und wird nicht mitveröffentlicht oder mitkopiert. Mehr zu Git in [Kapitel 5](Quellcodeverwaltung).
+
+**Wo und wie lange:** Die Stände liegen im Nutzerprofil der IDE (Ordner `history`), nicht im Projektordner. Im Projekt liegt nur die Datei `.userapp-ide/project-id`, an der die IDE ein Projekt auch nach Umbenennen oder Verschieben wiedererkennt. Ein kopierter Projektordner bekommt eine eigene Kennung und damit einen eigenen Verlauf. Unter **Einstellungen → Dateiverlauf** stellst du ein:
+
+- **Dateiverlauf einschalten** (Standard: an).
+- **Aufbewahrung in Tagen** (30), **Höchstzahl Stände je Datei** (50), **Gesamtgröße je Projekt** (500 MB): Ältere Stände werden automatisch gelöscht.
+- **Größte gesicherte Datei** (1024 KB) und **Ausschlussmuster** (z. B. `*.env, secrets/**`, Muster wie in der Suche).
+- Den belegten Speicher des offenen Projekts und **Verlauf dieses Projekts löschen …** (mit Rückfrage; deine Projektdateien bleiben).
+
+**Was nicht gesichert wird:** Binärdateien und Dateien über der eingestellten Größe, alles unter `node_modules`, `.git` und `.userapp-ide`, Dateien, die du über Ausschlussmuster ausnimmst, und verlinkte Ordner (Symlinks, Junctions). Löschst oder verschiebst du einen **Ordner** mit mehr als 2000 Dateien oder dauert das Sichern länger als 10 Sekunden, werden nicht alle Dateien darin gesichert; die IDE löscht dann trotzdem. Bei einzelnen Dateien wartet sie bis zu 2 Sekunden auf die Sicherung. Nicht gespeicherte Änderungen im Editor sind erst nach dem Speichern im Verlauf. Ist der Verlauf ausgeschaltet, entstehen keine neuen Stände (vorhandene bleiben sichtbar).
+
+Die **KI** hat keinen Zugriff auf den Verlauf (siehe [Kapitel 4](KI-Sicherheit-und-Datenschutz)).
 
 Weiter: [2 Emulator und Testnutzer →](Emulator-und-Testnutzer)

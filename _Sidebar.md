@@ -8,5 +8,6 @@
 6. [Deploy](Deploy)
 7. [Fehlersuche und FAQ](Fehlersuche-und-FAQ)
 8. [Tastenkürzel](Tastenkuerzel)
+9. [Debugger](Debugger)
 
 [Downloads (Releases)](https://github.com/inflames2k/K-UserApp-IDE/releases)

@@ -1,6 +1,6 @@
 # 8 Tastenkürzel
 
-[← Übersicht](Home) · [← 7 Fehlersuche und FAQ](Fehlersuche-und-FAQ)
+[← Übersicht](Home) · [← 7 Fehlersuche und FAQ](Fehlersuche-und-FAQ) · [Weiter: 9 Debugger →](Debugger)
 
 Alle Kürzel findest du auch in der IDE unter **Hilfe → Tastenkürzel**. Mit der **Befehlspalette** (Strg+Umschalt+P oder F1) erreichst du jeden Befehl.
 
@@ -24,6 +24,8 @@ Alle Kürzel findest du auch in der IDE unter **Hilfe → Tastenkürzel**. Mit d
 | Strg+Alt+I | KI-Assistent ein-/ausblenden | Ansicht |
 | Strg+Umschalt+V | Vorschau öffnen | Ansicht |
 | Strg+Alt+V | Vorschau zur Seite öffnen | Ansicht |
+| Strg+\\ (auch Strg+Alt+T) | Editor nach rechts teilen | Ansicht |
+| Strg+Alt+→ (auch Strg+Alt+←) | Editor in andere Gruppe verschieben | Ansicht |
 | Strg+R | Vorschau neu laden | Ansicht |
 | Strg+Plus (auch Strg+Gleich, Strg+Umschalt+Plus) | Vergrößern | Ansicht |
 | Strg+Minus | Verkleinern | Ansicht |
@@ -40,6 +42,10 @@ Alle Kürzel findest du auch in der IDE unter **Hilfe → Tastenkürzel**. Mit d
 | F5 | Emulator starten | Ausführen |
 | Umschalt+F5 | Emulator stoppen | Ausführen |
 | Strg+Umschalt+F5 | Emulator neu starten | Ausführen |
+| F9 | Haltepunkt ein/aus (Zeile des Cursors) | Ausführen |
+| Umschalt+F11 | Schritt heraus (Debugger) | Ausführen |
+| F5 / F10 / F11 | Fortsetzen / Schritt über / Schritt hinein – nur wenn die App im Debugger angehalten ist | Ausführen |
+| Umschalt+F5 | Debuggen beenden (im Debug-Lauf; stoppt den Emulator) | Ausführen |
 | Strg+Alt+U | Remote: Aktive Datei hochladen | Ausführen |
 | Strg+Alt+S | Remote: Abgleich starten | Ausführen |
 | Umschalt+F1 | Hilfe anzeigen | Hilfe |
@@ -56,5 +62,10 @@ Alle Kürzel findest du auch in der IDE unter **Hilfe → Tastenkürzel**. Mit d
 - **Strg+.**: Schnellkorrektur im Editor.
 - **Umschalt+Tab**: Modus im KI-Chat wechseln.
 - **Entf**: Eintrag in „Zuletzt geöffnet“ entfernen.
+- **Im Terminal-Panel**: **Strg+V**, **Strg+Umschalt+V** (im Terminal statt „Vorschau öffnen“) oder **Umschalt+Einfg** fügen den Text der Zwischenablage ein. **Strg+C** kopiert die Markierung; ohne Markierung bleibt es das Unterbrechungssignal (^C). **Strg+Umschalt+C** kopiert die Markierung immer. **Rechtsklick** kopiert eine Markierung, sonst fügt er ein.
 
-Die Befehle „KI-Assistent: Neuer Chat“ und „KI-Assistent: Verlauf“ haben kein Tastenkürzel; du findest sie in der Befehlspalette.
+Auf einer deutschen Tastatur erreichst du Strg+\\ nur umständlich (über Strg+Alt+ß). Nimm dort **Strg+Alt+T** („Teilen“); es macht dasselbe und steht auch im Menü **Ansicht** neben dem Befehl.
+
+Die Befehle „KI-Assistent: Neuer Chat“ und „KI-Assistent: Verlauf“ sowie die Befehle des Dateiverlaufs („Dateiverlauf anzeigen“, „Gelöschte Dateien wiederfinden“, „Verlauf dieses Projekts löschen …“) haben kein Tastenkürzel; du findest sie in der Befehlspalette. „Dateiverlauf“ steht außerdem im Rechtsklick-Menü einer Datei im Explorer und eines Editor-Tabs.
+
+F5, F10 und F11 wirken nur als Fortsetzen, Schritt über und Schritt hinein, solange die App im Debugger angehalten ist; sonst starten sie den Emulator, öffnen die Menüleiste bzw. schalten das Vollbild. „Debuggen starten“ und „Anhalten“ haben kein Kürzel; du findest alle Debugger-Befehle im Menü **Ausführen**, in der Befehlspalette und als Knöpfe im Panel **Debugger** (siehe [9 Debugger](Debugger)).

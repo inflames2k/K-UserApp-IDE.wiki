@@ -12,6 +12,8 @@ Der Emulator startet deine App lokal, damit du sie testen kannst, ohne etwas zu 
 2. Starte den Emulator mit **Ausführen → Emulator starten** (F5).
 3. Stoppen: **Ausführen → Emulator stoppen** (Umschalt+F5). Neustart: Strg+Umschalt+F5.
 
+Willst du deine App an einer bestimmten Zeile anhalten und Variablen ansehen, starte stattdessen mit **Ausführen → Debuggen starten** – mehr dazu in [9 Debugger](Debugger).
+
 Startet der Emulator selbst nicht, siehst du eine Fehlermeldung, z. B. „Der Emulator antwortet nicht (start)“. Versuche dann, ihn erneut zu starten (F5).
 
 Läuft der Emulator, aber die App kann nicht starten, erscheint „App fehlerhaft“ mit einer Meldung wie „Die App konnte nicht starten: main.js Zeile …“. Das ist ein Fehler in deinem Code. Im Reiter **Protokoll** findest du Details; mit dem Suchbegriff „konnte nicht“ filterst du darin schnell nach dieser Meldung.
